@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    tools:context=".Compteur">
+
+    <!-- Container principal -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/meterCard"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="16dp"
+        app:cardBackgroundColor="#0A0A0A"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="12dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/navigationBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="16dp">
+
+            <!-- Heure et Statut (inchangés) -->
+            <TextView
+                android:id="@+id/textTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:shadowColor="#FF0000"
+                android:shadowRadius="8"
+                android:text="00:00:00"
+                android:textColor="#FF3D3D"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMaxTextSize="24sp"
+                app:autoSizeMinTextSize="12sp"
+                tools:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/textStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.15"
+                android:shadowColor="#00FFC6"
+                android:shadowRadius="10"
+                android:text="@string/meter_status_vacant"
+                android:textColor="#00FFC6"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMaxTextSize="22sp"
+                app:autoSizeMinTextSize="12sp"
+                tools:textSize="22sp" />
+
+            <!-- FrameLayout pour le compteur -->
+            <FrameLayout
+                android:id="@+id/amountFrame"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@drawable/bg_amount_frame"
+                android:padding="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                app:layout_constraintTop_toBottomOf="@id/textTime"
+                app:layout_constraintBottom_toTopOf="@id/detailsContainer"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <!--
+                    ✅✅✅ CORRECTION DÉFINITIVE ✅✅✅
+                    On utilise un LinearLayout vertical pour centrer et positionner
+                    les éléments les uns en dessous des autres.
+                -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Le montant occupe la plus grande partie de l'espace -->
+                    <TextView
+                        android:id="@+id/textAmount"
+                        style="@style/DigitalDisplayAmount"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        tools:text="2.50"/>
+
+                    <!-- La devise est juste en dessous, avec une petite marge négative pour la rapprocher -->
+                    <TextView
+                        android:id="@+id/tv_currency"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-90dp"
+                        android:fontFamily="@font/digital_7_italic"
+                        android:text="@string/meter_fare_label"
+                        android:textColor="#FF3D3D"
+                        android:textSize="24sp" />
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+            <!-- Le reste du layout ne change pas -->
+            <LinearLayout
+                android:id="@+id/detailsContainer"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp"
+                app:layout_constraintBottom_toTopOf="@id/buttonsContainer"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+                <!-- ... contenu de detailsContainer ... -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <TextView
+                        android:id="@+id/textDistance"
+                        style="@style/DetailsTextValue"
+                        android:text="0.00 km"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif-light"
+                        android:text="@string/meter_distance_label"
+                        android:textColor="#808080"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="60dp"
+                    android:background="#333333" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <TextView
+                        android:id="@+id/textElapsed"
+                        style="@style/DetailsTextValue"
+                        android:text="00:00:00" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif-light"
+                        android:text="@string/meter_time_label"
+                        android:textColor="#808080"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/buttonsContainer"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+                <!-- ... contenu de buttonsContainer ... -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStart"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:text= "@string/meter_start_button"
+                    android:layout_height="70dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-black"
+
+                    android:textColor="#00FFC6"
+                    android:textSize="20sp"
+                    app:cornerRadius="16dp"
+                    app:rippleColor="#3300FFC6"
+                    app:strokeColor="#00FFC6" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStop"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="70dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-black"
+                    android:text="@string/meter_stop_button"
+                    android:textColor="#FF3D3D"
+                    android:textSize="20sp"
+                    app:cornerRadius="16dp"
+                    app:rippleColor="#33FF3D3D"
+                    app:strokeColor="#FF3D3D" />
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Barre de navigation (inchangée) -->
+    <LinearLayout
+        android:id="@+id/navigationBar"
+        style="@style/NavigationBar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+        <!-- ... contenu de navigationBar ... -->
+        <LinearLayout
+            android:id="@+id/btnProfile"
+            style="@style/NavigationButton">
+            <ImageView style="@style/NavigationIcon" android:src="@android:drawable/ic_menu_myplaces" app:tint="#00FFC6" />
+            <TextView style="@style/NavigationText" android:text="@string/nav_profile" android:textColor="#00FFC6"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnMap"
+            style="@style/NavigationButton">
+            <ImageView style="@style/NavigationIcon" android:src="@android:drawable/ic_dialog_map" app:tint="#FFD700" />
+            <TextView style="@style/NavigationText" android:text="@string/nav_gps" android:textColor="#FFD700"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnMeter"
+            style="@style/NavigationButton">
+            <ImageView style="@style/NavigationIcon" android:src="@android:drawable/ic_menu_view" app:tint="#FF3D3D" />
+            <TextView style="@style/NavigationText" android:text="@string/nav_meter" android:textColor="#FF3D3D"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

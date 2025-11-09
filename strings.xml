@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================= -->
+    <!-- TEXTES DE L'ÉCRAN DE DÉMARRAGE (TRADUCTION)    -->
+    <!-- ============================================= -->
+    <string name="app_name">TAXIGO</string>
+    <string name="help_icon_desc">Icône d aide</string>
+    <string name="help">Aide</string>
+    <string name="dark_mode">Mode Sombre</string>
+    <string name="logo_desc">Logo TAXIGO</string>
+    <string name="taxi">TAXI</string>
+    <string name="go">GO</string>
+    <string name="subtitle">Service de taxi national</string>
+    <string name="circle_desc">Cercle arrière-plan</string>
+    <string name="location_pin_desc">Icône de localisation</string>
+    <string name="get_started">COMMENCER</string>
+    <string name="registration">INSCRIPTION</string>
+
+    <!-- ========================================================== -->
+    <!-- TEXTES POUR LES NOUVEAUX ÉCRANS (TRADUCTION)              -->
+    <!-- ========================================================== -->
+
+    <!-- Page d'Inscription (RegistrationActivity) -->
+    <string name="registration_title">Créez votre Profil</string>
+    <string name="registration_subtitle">Remplissez vos informations pour commencer</string>
+    <string name="registration_hint_full_name">Nom complet</string>
+    <string name="registration_hint_driver_id">ID Chauffeur (Ex: TAXI007)</string>
+    <string name="registration_hint_plate">Plaque immatriculation (Ex: 1234-A-56)</string>
+    <string name="registration_button_create">Créer mon profil</string>
+    <string name="registration_toast_fill_all">Veuillez remplir tous les champs</string>
+    <string name="registration_toast_success">Profil enregistré avec succès !</string>
+
+    <!-- Page de Profil (DriverProfileActivity) -->
+    <string name="profile_title">Mon Profil</string>
+    <string name="profile_label_qr_code_desc">Code QR du chauffeur</string>
+    <string name="profile_label_id">ID</string>
+    <string name="profile_label_plate">Plaque</string>
+    <string name="profile_toast_not_found">Profil non trouvé. Veuillez vous inscrire d abord.</string>
+    <string name="profile_toast_qr_error">Erreur lors de la génération du code QR</string>
+    <string name="profile_toast_already_on_page">Vous êtes déjà sur la page de profil</string>
+
+    <!-- Barre de Navigation commune -->
+    <string name="nav_profile">Profil</string>
+    <string name="nav_gps">GPS</string>
+    <string name="nav_meter">Compteur</string>
+
+    <!-- ========================================================== -->
+    <!-- TEXTES POUR L'ÉCRAN DU COMPTEUR (TRADUCTION)               -->
+    <!-- ========================================================== -->
+    <string name="meter_fare_label">Course</string> <!-- ou "Prix", "Tarif" -->
+    <string name="meter_distance_label">Distance</string>
+    <string name="meter_time_label">Temps</string>
+    <string name="meter_start_button">DÉMARRER</string>
+    <string name="meter_stop_button">ARRÊTER</string>
+
+    <string name="meter_status_vacant">LIBRE</string>
+    <string name="meter_status_hired">OCCUPÉ</string>
+    <!-- ... autres strings ... -->
+
+    <!-- ✅ LIGNE AJOUTÉE -->
+
+    <string name="meter_unit_km">km</string>
+    <string name="meter_default_time">00:00:00</string>
+    <string name="meter_toast_already_on_page">Vous êtes déjà sur l\'écran du compteur</string>
+    <string name="meter_toast_gps_required">Veuillez activer votre GPS</string>
+    <string name="meter_toast_trip_started">Course démarrée !</string>
+    <string name="meter_toast_trip_finished">Course terminée.</string>
+
+    <string name="meter_permission_reason">Le compteur a besoin de l\'accès à votre position pour fonctionner.</string>
+    <string name="meter_permission_granted">Permission accordée. Appuyez sur DÉMARRER.</string>
+    <string name="meter_permission_denied">Permission de localisation refusée.</string>
+
+    <string name="notification_title_trip_finished">Course Terminée</string>
+    <string name="notification_content_fare">Tarif : %s</string>
+    <string name="notification_big_text_details">Distance : %1$s\nDurée : %2$s</string>
+
+
+</resources>
